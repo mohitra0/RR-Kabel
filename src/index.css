@@ -1,0 +1,122 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  /* RR KABEL DARK THEME */
+  :root {
+    --rr-orange: #E85D04;
+    --rr-orange-light: #F48C06;
+    --rr-teal: #00A8B5;
+    --rr-teal-dark: #007B82;
+    --bg-primary: #0A0A0A;
+    --bg-secondary: #111111;
+    --bg-card: #1A1A1A;
+    --bg-input: #1E1E1E;
+    --bg-hover: #242424;
+    --border-color: #2A2A2A;
+    --text-primary: #FFFFFF;
+    --text-secondary: #A0A0A0;
+    --text-muted: #666666;
+    --success: #22C55E;
+    --danger: #EF4444;
+    --info: #00A8B5;
+    --radius: 12px;
+  }
+
+  /* RR KABEL LIGHT THEME */
+  [data-theme="light"] {
+    --rr-orange: #E85D04;
+    --rr-orange-light: #F48C06;
+    --rr-teal: #00A8B5;
+    --rr-teal-dark: #007B82;
+    --bg-primary: #F0F2F5;
+    --bg-secondary: #FFFFFF;
+    --bg-card: #FFFFFF;
+    --bg-input: #F5F5F5;
+    --bg-hover: #EAEAEA;
+    --border-color: #E0E0E0;
+    --text-primary: #1A1A1A;
+    --text-secondary: #555555;
+    --text-muted: #888888;
+    --success: #16A34A;
+    --danger: #DC2626;
+    --info: #007B82;
+  }
+
+  * { box-sizing: border-box; }
+
+  body {
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+    background: var(--bg-primary);
+    color: var(--text-primary);
+    margin: 0;
+    padding: 0;
+    overflow: hidden;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    transition: background 300ms ease, color 300ms ease;
+  }
+
+  #root {
+    height: 100vh;
+    width: 100vw;
+    overflow: hidden;
+  }
+}
+
+@layer components {
+  .ey-scrollbar::-webkit-scrollbar {
+    width: 6px;
+    height: 6px;
+  }
+  .ey-scrollbar::-webkit-scrollbar-track {
+    background: transparent;
+    border-radius: 3px;
+  }
+  .ey-scrollbar::-webkit-scrollbar-thumb {
+    background: var(--border-color);
+    border-radius: 3px;
+  }
+  .ey-scrollbar::-webkit-scrollbar-thumb:hover {
+    background: var(--text-muted);
+  }
+
+  @keyframes fadeInUp {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  @keyframes fadeIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+  }
+
+  @keyframes scaleIn {
+    from { opacity: 0; transform: scale(0.95); }
+    to { opacity: 1; transform: scale(1); }
+  }
+
+  .anim-fade-in-up {
+    animation: fadeInUp 500ms ease forwards;
+  }
+
+  .anim-fade-in {
+    animation: fadeIn 300ms ease forwards;
+  }
+
+  .anim-scale-in {
+    animation: scaleIn 300ms ease forwards;
+  }
+
+  .stagger-1 { animation-delay: 50ms; opacity: 0; }
+  .stagger-2 { animation-delay: 100ms; opacity: 0; }
+  .stagger-3 { animation-delay: 150ms; opacity: 0; }
+  .stagger-4 { animation-delay: 200ms; opacity: 0; }
+  .stagger-5 { animation-delay: 250ms; opacity: 0; }
+  .stagger-6 { animation-delay: 300ms; opacity: 0; }
+  .stagger-7 { animation-delay: 350ms; opacity: 0; }
+  .stagger-8 { animation-delay: 400ms; opacity: 0; }
+}
