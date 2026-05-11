@@ -7,7 +7,7 @@ import { ThemeProvider } from '@/hooks/useTheme';
 
 createRoot(document.getElementById('root')!).render(
   <StrictMode>
-    <BrowserRouter>
+    <BrowserRouter basename="/RR-Kabel">
       <ThemeProvider>
         <App />
       </ThemeProvider>
